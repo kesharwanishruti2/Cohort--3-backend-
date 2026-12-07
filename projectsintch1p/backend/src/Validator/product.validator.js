@@ -1,0 +1,43 @@
+import { body, validationResult } from "express-validator"
+//* --> it means entries jitni entries hai voo check karta hai
+export const createProductvalidator = [
+    body("title")
+       .exists().withMessage("Title is required").bail()
+       .isString().withMessage("Title must be a string").bail()
+       .trim()
+       .isLength({min:2,max:100}).withMessage("Title length must be between 2 to 100 characters").bail()
+       .isAlpha("es-US",{ignore:" -"}).withMessage("Title can only have english small case and capital case character"),
+    body("description")
+       .exists().withMessage("Description is required").bail()
+       .isString().withMessage("Description must be a string").bail()
+       .trim()
+       .isLength({ min: 20, max: 500 }).withMessage("Description length must be between 20 to 500 characters"),
+    body("price.amount")
+       .exists().withMessage("price amount is required").bail()
+       .isFloat({min:0}).withMessage("price amount must be a floating number  and must be greater that 0"),
+    body("price.currency")
+        .exists().withMessage("Currency is required").bail()
+        .isString().withMessage("Currency must be a string value")
+        .isIn(["INR","USD"]).withMessage("Currency either be INR or USD"),
+    body("sizes")
+        .exists().withMessage("Size are required").bail()
+        .isArray().withMessage("Sizes must be an array of object"),
+    body("size.*.size")
+         .exists().withMessage("size must be present in every entry of sizes array").bail()
+         .isString().withMessage("size must be a string value").bail()
+         .trim()
+         .isIn([ "XS", "S", "M", "L", "XL", "XXL" ]).withMessage("size can be one of these XS, S, M, L, XL, XXL."),
+    body("sizes.*.stocks")
+         .exists().withMessage("Stock must be present in every entry of the point")
+          .isInt({ min: 0 }).withMessage("Stock must be a integer value"),
+          (req,res,next)=>{
+            const errors = validationResult(req)
+            if(!errors.isEmpty){
+                return res.status(400).json({
+                    message:"invalid request",
+                    errors:errors.array()
+                })
+            }
+            next()
+          }
+] 

@@ -1,0 +1,26 @@
+
+import mongoose from "mongoose"
+const userSchema = new mongoose.Schema({
+    name:{
+        type:String,
+        required:true,
+        minLength:[3,"minimum length atleast 3 characters"],
+        maxLength:[50,"maximum length at least 50 characters"]
+    },
+    email:{
+        type:String,
+        required:true,
+        unique:true,
+        match:/^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$/
+    },
+    passwordHash:{
+    type:String,
+    required:true
+    },
+    refreshToken:{
+        type:String
+    }
+
+})
+const userModel = mongoose.model("user",userSchema)
+export default userModel
