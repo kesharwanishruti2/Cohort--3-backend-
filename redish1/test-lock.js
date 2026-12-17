@@ -15,4 +15,26 @@ console.log("Released:", released);
 const token3 = await acquireLock(key);
 console.log("Token 3:", token3);
 
+// Wrong token se release karne ki koshish
+const release = await releaseLock(key, "wrong-token");
+console.log("Released",release)
+
+// Check whether lock still exists
+const storedToken = await redis.get(key);
+console.log("Stored token:", storedToken);
+
+
+// Correct token se release
+const releasedCorrectly = await releaseLock(key, token3);
+console.log("Correct release:", releasedCorrectly);
+
+// Dobara lock acquire karna
+const token12 = await acquireLock(key);
+console.log("New token:", token12);
+
+
+//TTL check karna
+const ttl = await redis.ttl(key);
+console.log("")
+
 await redis.quit();
