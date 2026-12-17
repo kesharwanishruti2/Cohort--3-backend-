@@ -35,6 +35,6 @@ console.log("New token:", token12);
 
 //TTL check karna
 const ttl = await redis.ttl(key);
-console.log("")
+console.log("Lock TTL:",ttl);
 
 await redis.quit();
