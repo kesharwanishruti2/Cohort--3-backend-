@@ -74,7 +74,7 @@
  /**
   * @tuples 
   */
- let location: [number,number,string] = [67.785,-74.586,"shruti"];
- //tuples ka indexes limited hi hote hai  agar use jada deline ki koshi karae ga toa banda bheje gi  
+//  let location: [number,number,string] = [67.785,-74.586,"shruti"];
+//  //tuples ka indexes limited hi hote hai  agar use jada deline ki koshi karae ga toa banda bheje gi  
 
- let user:[number,number] = [30,30]
+//  let user:[number,number] = [30,30]
