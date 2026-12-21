@@ -71,7 +71,44 @@
 /**
  * Union ka matlab hai ek variable multiple possible types allow hogi hai 
  */
-let userid:string| number;
-userid  = "Shruti";
-userid = 45;
+// let userid:string| number;
+// userid  = "Shruti";
+// userid = 45;
 
+// let paymentStatus : "pending"|"success"|"failed"
+// paymentStatus = "pending";
+// paymentStatus = "failed";
+// paymentStatus = "success";
+//====================================Optional parameter==============================================
+
+// type Student = {
+//     name:string;
+//     age:number;
+//     email?:string;
+// }
+// const Student1={
+//     name:"Shruti",
+//     age:20,
+
+// }
+// const student2: Student = {
+//     name: "Rahul",
+//     age: 21,
+//     email: "rahul@gmail.com"
+// };//++++++++++++++++++++++++++++++++++++++++Task+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+// type User = {
+//     name : string;
+//     age:number;
+//     phone?:string;
+// }
+// const user1:User = {
+//     name:"shruti",
+//     age:21
+// }
+// const user2:User = {
+//     name:"shraddha",
+//     age:23,
+//     phone:"445565654667"
+
+// }
+//=========================================Functions in TypeScript=============================================
