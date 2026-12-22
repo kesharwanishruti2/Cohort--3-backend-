@@ -112,3 +112,38 @@
 
 // }
 //=========================================Functions in TypeScript=============================================
+//1. Parameter Types
+// function add(a:number,b:number){
+//     return a + b
+// }
+//2. Return Type
+// function add(a:number,b:number): number {
+//     return a + b;
+// }
+//3. void =>> function kuch return nahi karte hai 
+// function greet(name:string):void{
+//     console.log("Hello" + name);
+// }
+//===================================task=======================================================
+// function calculateArea(length:number, width:number): number{
+// return length * width
+// }
+// console.log(calculateArea(4,6));
+//=================================Optional Parameters========================================================
+// function introduce(name:string,age?:number):void{
+//     console.log(name,age)
+// }
+// introduce("Shruti",35)
+// introduce("papa")
+// function introduce(name:string,age:number = 18):void{
+//     console.log(name,age)
+// }
+// introduce("Shruti",35)
+// introduce("papa")
+//=======================================Arrow function ====================================================
+// function multiply(a:number,b:number): number{
+// return a * b
+// }
+// console.log(multiply(4,6))
+const multiply = (a:number,b:number): number => a * b ;
+console.log(multiply(4,6))
