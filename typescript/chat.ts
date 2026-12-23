@@ -145,5 +145,41 @@
 // return a * b
 // }
 // console.log(multiply(4,6))
-const multiply = (a:number,b:number): number => a * b ;
-console.log(multiply(4,6))
+// const multiply = (a:number,b:number): number => a * b ;
+// console.log(multiply(4,6))
+//========================================type vs interface ======================================================
+// type User = {
+//     name:string;
+//     age:number;
+// }
+// interface product{
+//     name:string;
+//     price:number;
+// }
+// //interface  declaration mai kam atta hai or ye apne app hi  understand  kar leta hai kon se usko chaiyee
+// interface Employee{
+//     name:string;
+//     salary:number;
+//     isActive:boolean;
+    
+// }
+// interface Manager extends Employee{
+//     department:string
+// }
+// const manager:Manager = {
+//  name:"Aran",
+//  salary:5000,
+//  isActive:true,
+//  department:"IT"
+
+// }
+//========================================== Any or unknow ===========================================================
+//any lagate  normal ye javascript ka tara behave karte hai toa hume isye dur hi rahne chaiye nahi tao devloper ki job is in risk 
+// let data:any = "Hello";
+// data = 100;
+// data = true ;
+// data.toUpperCase()//TS error nahi dega, runtime par error aa sakta hai
+
+/** 
+ * unknow koi bhi value ko bhi value assign kar sakte hai lekin iska type check kar lena use karne se phele 
+ */
