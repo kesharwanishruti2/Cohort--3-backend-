@@ -183,3 +183,43 @@
 /** 
  * unknow koi bhi value ko bhi value assign kar sakte hai lekin iska type check kar lena use karne se phele 
  */
+//example
+// let value: unknown = "Typescript"
+// if(typeof value === "string"){
+//     console.log(value.toUpperCase());
+// }
+// typeof check ke baad Typescript samjha jata hai value string ha but is ko =======Type Narrowing ======== bolte hai
+
+//============================================ never Type =================================================================
+// ye normally kabhi complete nahi hota hai and jaise error throw karta hai ye infinite loop chayega  
+// function throwError(message:string):never {
+//     throw new Error(message);
+// }
+//========================================Type Assertion ===================================================
+/**
+ * Type assertion runtime per type check nahi karta hai 
+ */
+// let username:unknown = "Shruti";
+// let length = (username as string).length
+// console.log(length)
+// as string Typescript ko bata hai hum is value ko string ke roop mai 
+//====================================== Task: ==========================================
+// let input :unknown = "Hello Typescript";
+// let lengthe = (input as string).length
+// console.log(lengthe)
+//============================================== Intersection Types (&) ========================================================
+/**
+ * Multiple type ko combine karne ko bolta hai 
+ */
+// type person = {
+//     name:string;
+// }
+// type Employee = {
+//     salary :number;
+// }
+
+// type Staff = person & Employee;
+// const staff : Staff = {
+// name:"Shruti",
+// salary:45678
+// }
