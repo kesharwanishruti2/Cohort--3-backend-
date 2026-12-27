@@ -223,3 +223,50 @@
 // name:"Shruti",
 // salary:45678
 // }
+//============================================== key of ========================================================
+// keyof kisi object type ki saari property keys ka union type bana deta hai 
+// type User = {
+//     name:string;
+//     age:number;
+//     email:string;
+// }
+// type UsersKeys = keyof User;
+//============================================== Task =======================================================
+// type Product = {
+//     title:string;
+//     price:number;
+//     stock:boolean;
+// };
+// type ProductKeys = keyof Product;
+
+// "title" | "price" | "stock"
+// =============================================== typeof ======================================================
+/**
+ * typeof existing variable se uska Typescript derive karega 
+ */
+const product = {
+    title:"Laptop",
+    price: 50000
+}
+type product = typeof product
+//================================================= task ==================================================
+// const user = {
+//     name:"Shruti",
+//     age:20
+// }
+// type User = typeof user
+
+//output dega 
+// type User = {
+//     name: string;
+//     age: number;
+// };
+// ++++++++++++++++++++++++++++++++++++++++++++++++++++++ as Const===========================================
+//as const mai value sirf readonly bana jata hai  
+// const user = {
+//     name: "Shruti",
+//     age: 20
+// } as const;
+
+// user.name = "Priya"; // ❌ Error
+// user.age = 21;       // ❌ Error
